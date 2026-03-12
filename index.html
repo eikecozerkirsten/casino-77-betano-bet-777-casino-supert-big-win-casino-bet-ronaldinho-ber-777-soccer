@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roleta Emojis - Pontos ou Perigo</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #1c1c1c;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+    }
+    h1 {
+        margin-bottom: 20px;
+    }
+    .roleta-container {
+        background: #468ed6;
+        padding: 20px 40px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 0 15px #000;
+    }
+    .roleta {
+        font-size: 40px;
+        margin: 20px 0;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        background: #e67e22;
+        color: white;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #9fe72c;
+    }
+    p {
+        font-size: 20px;
+        margin: 10px 0;
+    }
+</style>
+</head>
+<body>
+
+<h1>Roleta de Emojis - Pontos ou Perigo</h1>
+
+<div class="roleta-container">
+    <div class="roleta" id="roleta">
+        🎲 🎲 🎲 🎲 🎲 🎲
+    </div>
+    <button onclick="girarRoleta()">Girar Roleta</button>
+    <p id="mensagem">Pontos: 0</p>
+</div>
+
+<script>
+let pontos = 0;
+
+// Emojis da roleta: 💀 = perde, 🏆 = 100 pontos, ⚡ = 50 pontos
+const emojis = ["💀", "🏆", "⚡", "🏆", "💀", "⚡"];
+
+function girarRoleta() {
+    const roletaDiv = document.getElementById('roleta');
+    const mensagem = document.getElementById('mensagem');
+    let resultado = [];
+
+    // Girar a roleta gerando 6 emojis aleatórios
+    for (let i = 0; i < 6; i++) {
+        const index = Math.floor(Math.random() * emojis.length);
+        resultado.push(emojis[index]);
+    }
+
+    roletaDiv.textContent = resultado.join(' ');
+
+    // Avaliar resultado: cada 🏆 = +100 pontos, 💀 = zera pontos
+    if (resultado.includes("💀")) {
+        pontos = 0;
+        mensagem.textContent = "💀 Você foi “morto”! Pontos zerados.";
+    } else {
+        const trofeus = resultado.filter(e => e === "🏆").length;
+        pontos += trofeus * 100;
+        mensagem.textContent = `🏆 Você ganhou ${trofeus * 100} pontos! Total: ${pontos}`;
+    }
+}
+</script>
+
+</body>
+</html>
